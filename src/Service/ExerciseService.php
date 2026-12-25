@@ -139,18 +139,17 @@ class ExerciseService
             }
 
             return ['deleted' => 0];
-        } else {
-            $progresses = $this->progressRepository->findUserProgress($user);
-            $count = count($progresses);
-
-            foreach ($progresses as $progress) {
-                $this->entityManager->remove($progress);
-            }
-
-            $this->entityManager->flush();
-
-            return ['deleted' => $count];
         }
+        $progresses = $this->progressRepository->findUserProgress($user);
+        $count = count($progresses);
+
+        foreach ($progresses as $progress) {
+            $this->entityManager->remove($progress);
+        }
+
+        $this->entityManager->flush();
+
+        return ['deleted' => $count];
     }
 
     private function compareResults(SandboxQueryResult $actual, string $expectedJson): bool

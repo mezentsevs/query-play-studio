@@ -82,3 +82,6 @@
 
 # Docker
 /docker/logs/
+
+# Symfony config reference (auto-generated on cache:warmup)
+/config/reference.php

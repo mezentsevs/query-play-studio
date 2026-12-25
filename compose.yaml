@@ -72,7 +72,7 @@ services:
       start_period: 30s
 
   qps-postgres-sandbox:
-    image: postgres:18
+    image: postgres:19
     container_name: qps-postgres-sandbox
     environment:
       POSTGRES_DB: ${POSTGRES_SANDBOX_DATABASE}

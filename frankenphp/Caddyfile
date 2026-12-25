@@ -34,6 +34,7 @@ http://{$SERVER_NAME:localhost} {
 	encode zstd br gzip
 
 	mercure {
+		protocol_version_compatibility 8
 		# Publisher JWT key
 		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
 		# Subscriber JWT key

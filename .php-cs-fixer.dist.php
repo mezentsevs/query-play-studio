@@ -7,13 +7,13 @@ $finder = new Finder()
     ->exclude('vendor')
     ->exclude('node_modules')
     ->exclude('var')
-    ->notPath(['public/adminer.php'])
+    ->notPath(['public/adminer.php', 'config/reference.php'])
     ->in(__DIR__);
 
 return new Config()
     ->setRules([
         '@PSR12' => true,
-        '@PHP84Migration' => true,
+        '@PHP85Migration' => true,
         '@Symfony' => true,
         'strict_param' => true,
         'array_syntax' => ['syntax' => 'short'],
@@ -41,4 +41,5 @@ return new Config()
     ])
     ->setFinder($finder)
     ->setRiskyAllowed(true)
-    ->setUsingCache(true);
+    ->setUsingCache(true)
+    ->setUnsupportedPhpVersionAllowed(true);
