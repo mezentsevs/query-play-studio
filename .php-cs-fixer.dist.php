@@ -13,7 +13,7 @@ $finder = new Finder()
 return new Config()
     ->setRules([
         '@PSR12' => true,
-        '@PHP85Migration' => true,
+        '@PHP8x5Migration' => true,
         '@Symfony' => true,
         'strict_param' => true,
         'array_syntax' => ['syntax' => 'short'],
